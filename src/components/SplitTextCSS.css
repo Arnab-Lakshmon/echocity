@@ -1,0 +1,27 @@
+.split-text-wrapper {
+  display: inline-block;
+}
+
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: SplitTextRise 0.5s forwards;
+  /* Stagger by 40ms * index */
+  animation-delay: calc(var(--char-index) * 40ms);
+}
+
+@keyframes SplitTextRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split-char {
+    animation: none;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

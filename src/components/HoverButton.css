@@ -1,0 +1,22 @@
+.hover-button {
+  background-color: var(--ember);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hover-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(193, 80, 46, 0.3);
+}
+
+.hover-button:focus-visible {
+  outline: 3px solid var(--slate);
+  outline-offset: 2px;
+}

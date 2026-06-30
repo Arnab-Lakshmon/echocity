@@ -1,0 +1,6 @@
+{
+  "name": "EchoCity",
+  "description": "A civic issue reporting platform where every report echoes until it is resolved.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

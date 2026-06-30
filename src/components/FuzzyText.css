@@ -1,0 +1,21 @@
+.fuzzy-text {
+  filter: blur(8px);
+  opacity: 0;
+  animation: fuzzyIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  display: inline-block;
+}
+
+@keyframes fuzzyIn {
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fuzzy-text {
+    filter: blur(0);
+    opacity: 1;
+    animation: none;
+  }
+}

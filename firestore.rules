@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to validate a new report submitted by the client
+    function isValidReport(data) {
+      return data.keys().hasAll(['description', 'photo', 'location', 'status', 'createdAt'])
+        && data.keys().size() == 5
+        && data.description is string
+        && data.description.size() <= 1000
+        && data.photo is string
+        && data.photo.size() <= 900000
+        && data.location is map
+        && data.location.keys().hasAll(['lat', 'lng'])
+        && data.location.keys().size() == 2
+        && data.location.lat is number
+        && data.location.lng is number
+        && data.status == 'Reported'
+        && data.createdAt is timestamp;
+    }
+
+    // 1. The reports collection rules
+    match /reports/{reportId} {
+      allow read: if true;
+      allow create: if isValidReport(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // 2. The cases collection rules
+    match /cases/{caseId} {
+      allow read: if true;
+      allow create, update, delete: if false;
+    }
+
+    // 3. Add a default deny-all rule for any other collection/path not explicitly listed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

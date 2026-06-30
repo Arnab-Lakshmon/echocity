@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "report": {
+      "title": "Report",
+      "description": "A civic issue report submitted by a citizen",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the report" },
+        "photoBase64": { "type": "string", "description": "Base64 encoded string of the compressed issue photo" },
+        "geoLat": { "type": "number", "description": "Latitude of the issue location" },
+        "geoLng": { "type": "number", "description": "Longitude of the issue location" },
+        "issueType": { "type": "string", "description": "Category of civic issue (e.g. pothole, graffiti, street_light)" },
+        "severity": { "type": "string", "description": "Urgency of the report (e.g. Low, Medium, High, Critical)" },
+        "credibilityScore": { "type": "number", "description": "Credibility score of the report assessed by the system" },
+        "status": { "type": "string", "enum": ["Reported", "Verified", "Filed", "Escalated", "Resolved"], "description": "Current resolution status of the report" },
+        "caseId": { "type": "string", "description": "ID of the parent case grouping similar reports" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when report was created" }
+      },
+      "required": ["id", "geoLat", "geoLng", "issueType", "severity", "status", "createdAt"]
+    },
+    "case": {
+      "title": "Case",
+      "description": "A consolidated case representing one or more civic issue reports",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the case" },
+        "issueType": { "type": "string", "description": "Category of civic issue" },
+        "geoLat": { "type": "number", "description": "Consolidated or average latitude of the case" },
+        "geoLng": { "type": "number", "description": "Consolidated or average longitude of the case" },
+        "communityWeight": { "type": "integer", "description": "Number of reports or upvotes indicating community priority, defaults to 1" },
+        "status": { "type": "string", "description": "Status of the consolidated case" },
+        "complaintLetter": { "type": "string", "description": "Letter template/content drafted or sent to relevant authority" },
+        "escalationLetter": { "type": "string", "description": "Escalation letter template/content drafted or sent to relevant authority" },
+        "slaDeadline": { "type": "string", "format": "date-time", "description": "Service Level Agreement deadline for resolution" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when case was created" },
+        "lastEscalatedAt": { "type": "string", "format": "date-time", "description": "Timestamp when case was last escalated" }
+      },
+      "required": ["id", "issueType", "geoLat", "geoLng", "communityWeight", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "reports/{reportId}": {
+      "schema": "report",
+      "description": "Collection of individual civic issue reports"
+    },
+    "cases/{caseId}": {
+      "schema": "case",
+      "description": "Collection of consolidated cases"
+    }
+  }
+}
